@@ -1,0 +1,206 @@
+.amdahl-heading {
+  margin-bottom: 1.5rem;
+}
+
+.amdahl-heading h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -.045em;
+}
+
+.amdahl-heading p,
+.amdahl-figure p,
+.amdahl-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.amdahl-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+
+.amdahl-panel {
+  margin: 0;
+  padding: clamp(1rem, 2.6vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.amdahl-panel h2 {
+  margin: 0 0 .4rem;
+  font-size: 1.125rem;
+}
+
+.amdahl-figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.amdahl-chart {
+  display: block;
+  width: 100%;
+  margin: auto 0;
+  padding: 1rem 0;
+  overflow: visible;
+}
+
+.amdahl-chart text {
+  fill: var(--muted);
+  font: 12px ui-monospace, monospace;
+}
+
+.amdahl-chart line {
+  stroke: color-mix(in srgb, var(--muted) 25%, transparent);
+}
+
+.amdahl-chart .amdahl-curve {
+  stroke: var(--data);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.amdahl-chart .amdahl-marker-line {
+  stroke: var(--accelerator);
+  stroke-dasharray: 3 4;
+}
+
+.amdahl-chart circle {
+  fill: var(--accelerator);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.amdahl-chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  font-size: .8125rem;
+  color: var(--muted);
+}
+
+.amdahl-chart-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.amdahl-chart-key i {
+  width: .85rem;
+  height: .15rem;
+  background: var(--data);
+}
+
+.amdahl-chart-key span + span i {
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: var(--accelerator);
+}
+
+.amdahl-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .1rem .75rem;
+  margin-top: 1.2rem;
+  font-size: .875rem;
+}
+
+.amdahl-control span,
+.amdahl-metrics dd {
+  font-family: ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.amdahl-control span {
+  color: var(--data);
+}
+
+.amdahl-control input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  accent-color: var(--data);
+  cursor: pointer;
+}
+
+.amdahl-control small {
+  color: var(--muted);
+}
+
+.amdahl-control small + small {
+  text-align: right;
+}
+
+.amdahl-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
+  margin: 1.25rem 0;
+}
+
+.amdahl-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  gap: .35rem;
+  padding: .75rem .3rem .75rem .55rem;
+  border-radius: .45rem;
+  background: var(--bg);
+}
+
+.amdahl-metrics dt {
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.3;
+}
+
+.amdahl-metrics dd {
+  color: var(--text);
+  margin: 0;
+  font-size: clamp(.78rem, 1.6vw, 1.125rem);
+  font-weight: 700;
+}
+
+.amdahl-reset {
+  min-height: 2.75rem;
+  padding: .5rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  border-radius: .5rem;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.amdahl-reset:hover {
+  border-color: var(--data);
+}
+
+.amdahl :focus-visible {
+  outline: 2px solid var(--data);
+  outline-offset: 4px;
+}
+
+.amdahl-note {
+  margin-top: .875rem;
+  max-width: 78ch;
+  font-size: .875rem;
+}
+
+.amdahl-note a {
+  color: var(--data);
+  text-underline-offset: .18em;
+}
+
+@media (max-width: 760px) {
+  .amdahl-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
